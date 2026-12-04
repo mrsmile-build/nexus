@@ -35,7 +35,7 @@ TPL = '''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <p style="font-size:12px;color:#64748b"><a href="/">AI Business</a> &rsaquo; <a href="/resources">Resources</a> &rsaquo; {date}</p>
 <h1>{title}</h1>
 {body}
-<div class="cta"><strong>Want this handled for you?</strong> AI Business finds your leads, drafts the WhatsApp follow-ups, and remembers every enquiry so nothing falls through. <a href="/auth?signup=true">Start free</a> or <a href="/demo">try the demo</a> - no card.</div>
+<div class="cta"><strong>Want this handled for you?</strong><br><small style="color:#94a3b8;display:block;margin-top:6px">Written with Nigerian examples, but principles apply to any WhatsApp-first business across Africa and beyond.</small> AI Business finds your leads, drafts the WhatsApp follow-ups, and remembers every enquiry so nothing falls through. <a href="/auth?signup=true">Start free</a> or <a href="/demo">try the demo</a> - no card.</div>
 </body></html>'''
 
 def fetch_nexus(topic):

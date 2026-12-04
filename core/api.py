@@ -1,3 +1,5 @@
+import os
+import glob
 """
 NEXUS Cognitive Core - FINAL Production API
 All engines + Master Chat Router + thread history + semantic memory + rate limiting.
@@ -345,6 +347,28 @@ def search_memory(request: SearchRequest):
     return sem_memory.search_similar(request.query, request.limit)
 
 # ---------- Master Chat Router ----------
+
+@app.get("/naturecore/list")
+def naturecore_list():
+    base = "content/naturecore/modules"
+    if not os.path.exists(base): return {"modules": []}
+    files = sorted(glob.glob(os.path.join(base, "*.md")))
+    modules = []
+    for f in files:
+        name = os.path.basename(f).replace(".md", "")
+        with open(f, 'r', encoding='utf-8') as file:
+            first_line = file.readline().strip().lstrip("# ")
+        modules.append({"slug": name, "title": first_line})
+    return {"modules": modules}
+
+@app.get("/naturecore/module/{slug}")
+def naturecore_module(slug: str):
+    path = f"content/naturecore/modules/{slug}.md"
+    if not os.path.exists(path):
+        return {"error": "Module not found"}
+    with open(path, 'r', encoding='utf-8') as f:
+        return {"slug": slug, "content": f.read()}
+
 @app.post("/chat", dependencies=[Depends(require_key)])
 def chat(request: ChatRequest):
     if request.image_url:
